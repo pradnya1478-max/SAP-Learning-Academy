@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAP Learning Academy</title>
+<meta name="claude:search" content="A 30-day beginner SAP course app with a lesson dashboard. Day 1 has a video in English or Hindi with subtitles, audio revision, notes, a real-world example, an assignment and a 10-question quiz. Progress is saved in the browser and later days are locked.">
+<style>
+:root{--bg:#0b1629;--card:#14243f;--line:#27406a;--blue:#0070d2;--text:#fff;--mut:#a9bad3;--ok:#26a66e;--bad:#e24848}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:20px 16px 48px}
+button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--blue);border-radius:999px;padding:8px 18px;cursor:pointer}
+button[aria-pressed=true],button.solid{background:var(--blue)}
+button:disabled{opacity:.4;cursor:default}
+h1,h2,h3{line-height:1.3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.bar{height:10px;background:var(--card);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.week{margin:28px 0 10px;color:var(--mut);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.day{display:block;text-align:left;border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);line-height:1.35}
+.day small{display:block;color:var(--mut);margin-bottom:4px}.day.open{border-color:var(--blue);background:#0d3a6b}.day.done{border-color:var(--ok)}
+.day:disabled{opacity:.55}
+</style>
+<section id="home">
+<h1>SAP Learning Academy</h1>
+<p>30-Day SAP Beginner Masterclass · English + हिंदी</p>
+<div class="bar"><i id="bar"></i></div><p id="prog"></p>
+<div id="weeks"></div>
+</section>
+<style>
+.tabs,.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.sw span{min-width:80px}
+video{width:100%;aspect-ratio:16/9;background:var(--card);border-radius:12px;display:block}video::cue{background:rgba(0,0,0,.75);color:#fff}
+audio{width:100%;margin:6px 0 18px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--card)}
+textarea{width:100%;min-height:220px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.q label{display:flex;gap:10px;padding:8px;border-radius:9px;cursor:pointer}
+.q label.right{background:rgba(38,166,110,.25)}.q label.wrong{background:rgba(226,72,72,.25)}
+.note{color:var(--mut);font-size:14px}
+.status{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:24px}
+</style>
+<section id="lesson" hidden>
+<button data-go="">← All days</button>
+<h1>Day 1: Computers and business software</h1>
+<div class="tabs" id="tabs">
+<button data-t="video">Video</button><button data-t="audio">Audio</button><button data-t="notes">Notes</button><button data-t="example">Example</button><button data-t="assignment">Assignment</button><button data-t="quiz">Quiz</button>
+</div>
+<div data-p="video">
+<div class="sw"><span>Language</span><button data-l="en" aria-pressed="true">English</button><button data-l="hi" aria-pressed="false" lang="hi">हिंदी</button></div>
+<div class="sw"><span>Subtitles</span><button data-s="off" aria-pressed="true">Off</button><button data-s="en" aria-pressed="false">English</button><button data-s="hi" aria-pressed="false" lang="hi">हिंदी</button></div>
+<video id="v" controls playsinline preload="metadata" src="day1-en.mp4"></video>
+</div>
+<div data-p="audio" hidden>
+<h2>Audio revision</h2>
+<h3>English</h3><audio controls preload="none" src="audio-en.mp3"></audio>
+<h3 lang="hi">हिंदी</h3><audio controls preload="none" src="audio-hi.mp3"></audio>
+</div>
+<div data-p="notes" hidden>
+<h2>Notes</h2>
+<p>Business software helps a company record, share and control its daily work.</p>
+<div class="scroll"><table>
+<tr><th>Software type</th><th>What it does</th><th>In Raju's shop</th><th>Example products</th><th>SAP area you'll meet later</th></tr>
+<tr><td>Billing</td><td>Creates invoices</td><td>Prints the customer's bill</td><td>Vyapar, Zoho Invoice</td><td>SD (Day 10)</td></tr>
+<tr><td>Inventory</td><td>Tracks stock</td><td>Knows 12 phones are left</td><td>Zoho Inventory</td><td>MM (Day 9)</td></tr>
+<tr><td>Accounting</td><td>Tracks money</td><td>Shows this month's profit</td><td>TallyPrime</td><td>FICO (Day 8)</td></tr>
+<tr><td>Payroll</td><td>Pays employees</td><td>Pays his two salespeople</td><td>greytHR, Keka</td><td>HR and SuccessFactors (Day 13)</td></tr>
+<tr><td>CRM</td><td>Manages customers</td><td>Remembers who bought what</td><td>Zoho CRM, Salesforce</td><td>SAP CX</td></tr>
+</table></div>
+<h3>Words to remember</h3>
+<ul>
+<li><b>Hardware</b> (उपकरण): physical parts of a computer system</li>
+<li><b>Software</b> (program): instructions that run on the hardware</li>
+<li><b>Data</b> (जानकारी): information the software stores and uses</li>
+<li><b>Transaction</b> (लेन-देन): one business event, such as a sale or a purchase</li>
+<li><b>Invoice</b> (बिल): a document asking the customer to pay</li>
+<li><b>Stock</b> (माल): goods available to sell</li>
+</ul>
+</div>
+<div data-p="example" hidden>
+<h2>One sale at Raju's shop</h2>
+<p>Priya walks in and buys a phone for ₹20,000. Raju had bought that phone for ₹16,000 and had 10 in stock. One sale changes four things:</p>
+<ol><li>Billing creates an invoice for ₹20,000.</li><li>Inventory drops from 10 phones to 9.</li><li>Accounting records ₹20,000 income, ₹16,000 cost and ₹4,000 gross profit (GST ignored for now).</li><li>CRM saves that Priya bought this phone today, so Raju can offer her a cover next week.</li></ol>
+</div>
+<div data-p="assignment" hidden>
+<h2>Practical assignment · 20 minutes</h2>
+<p>Think of one business you know (a kirana store, medical shop, restaurant or coaching class) and identify the software it needs.</p>
+<ol><li>Write the business name and what it sells.</li><li>List five tasks it does every day or every month.</li><li>For each task, name the type of business software that would handle it.</li><li>Pick one sale and write down every department or record that must be updated.</li><li>In two sentences, describe one mistake that could happen if these records are not connected.</li></ol>
+<p lang="hi">हिंदी में: अपने आस-पास का कोई एक business चुनिए। उसके पाँच काम लिखिए, हर काम के लिए software का type बताइए, और सोचिए कि अगर ये software connected न हों तो क्या गलती हो सकती है।</p>
+<textarea id="ans" placeholder="Write your answer here (English or Hindi)"></textarea>
+<p><button class="solid" id="submit">Submit assignment</button> <span id="amsg" role="status"></span></p>
+<p class="note">Your answer is saved on this device only. It is not sent to a teacher.</p>
+<div id="model" hidden><h3>Model answer: Sharma Medical Store</h3>
+<ul><li>Give a bill for medicines: Billing</li><li>Check which medicines are running out: Inventory</li><li>Calculate the month's profit: Accounting</li><li>Pay the helper's salary: Payroll</li><li>Remind a diabetic customer to reorder: CRM</li></ul>
+<p>One sale of cough syrup must update the bill, the stock count and the income. If stock is not connected to billing, the system may show 5 bottles when the shelf is empty, and the owner won't reorder in time.</p></div>
+</div>
+<div data-p="quiz" hidden>
+<h2>Quiz · pass with 7/10</h2>
+<div id="qs"></div>
+<p><button class="solid" id="check">Check my answers</button> <button id="retry" hidden>Try again</button></p>
+<p id="qmsg" role="status"></p>
+</div>
+<div class="status" id="status"></div>
+</section>
+</main>
+<script>
+const W=[["Week 1: Business and ERP fundamentals",["Computers and business software","How companies operate","Purchasing, sales and inventory","Introduction to accounting","What is ERP?","What is SAP? History and purpose","ECC vs S/4HANA, architecture and Fiori"]],
+["Week 2: SAP modules",["SAP FICO","SAP MM","SAP SD","SAP PP","SAP QM and PM","SAP HR and SuccessFactors","ABAP, BASIS, HANA and Fiori"]],
+["Week 3: SAP practical learning",["Login and navigation","Fiori launchpad","Master data","Organizational structures","Transaction codes","Business documents","Reports and error handling"]],
+["Week 4: Real-world business project",["ABC Manufacturing Pvt. Ltd.","Procurement process","Inventory management","Production process","Sales process","Financial accounting","Module integration","Project lifecycle and consultant role","Final exam and mock interview"]]];
+const Q=[["Which of these is hardware?",["Tally","Barcode scanner","Phone price","Invoice amount"],1],
+["Which of these is data?",["Printer","Excel","A customer's mobile number","Keyboard"],2],
+["What does software do?",["Supplies electricity","Gives the computer instructions","Stores physical goods","Prints money"],1],
+["Raju wants to know how many phones are left. He needs:",["Payroll","CRM","Inventory","Email"],2],
+["Which software calculates staff salaries?",["Payroll","Billing","Inventory","CRM"],0],
+["Which software remembers that Priya bought a phone last month?",["Payroll","CRM","Antivirus","Calculator"],1],
+["A phone bought for ₹16,000 is sold for ₹20,000. Gross profit is:",["₹20,000","₹36,000","₹16,000","₹4,000"],3],
+["What is a transaction?",["A type of laptop","One business event, such as a sale","A password","A department"],1],
+["What is the main risk of disconnected software?",["Computers run hotter","Repeated typing and mismatched records","Customers can't enter the shop","Prices fall"],1],
+["Raju sells one phone and has connected software. What should happen?",["He types the sale four times","Only the bill changes","He enters it once and related records update","Stock increases"],2]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let D={ans:'',sub:false,best:null,pick:{},checked:false,tab:'video'};
+function save(){try{localStorage.setItem('sap-academy',JSON.stringify(D))}catch(e){}}
+function load(hot){try{Object.assign(D,JSON.parse(localStorage.getItem('sap-academy')||'{}'))}catch(e){}if(hot&&hot.pick)Object.assign(D,hot)}
+const done=()=>D.sub&&D.best>=7;
+function home(){let n=0;$('#weeks').innerHTML=W.map(([w,ds])=>'<h2 class="week">'+w+'</h2><div class="days">'+ds.map(t=>{n++;
+ if(n===1)return '<button class="day '+(done()?'done':'open')+'" data-go="day-1"><small>Day 1 · '+(done()?'✓ Completed':'Start here')+'</small>'+t+'</button>';
+ return '<button class="day" disabled><small>Day '+n+' · 🔒 '+(n===2&&done()?'Coming soon':'Locked')+'</small>'+t+'</button>'}).join('')+'</div>').join('');
+ $('#bar').style.width=(done()?100/30:0)+'%';$('#prog').textContent=(done()?1:0)+' of 30 days completed'}
+function status(){$('#status').innerHTML=done()?'🎉 <b>Day 1 complete.</b> Day 2 is coming soon.':'<b>To complete Day 1:</b><br>'+(D.sub?'✅':'⬜')+' Submit the assignment<br>'+(D.best>=7?'✅':'⬜')+' Score 7/10 or more in the quiz'+(D.best!==null?' (best so far: '+D.best+'/10)':'');$('#model').hidden=!D.sub}
+function quiz(){$('#qs').innerHTML=Q.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>{let c='';if(D.checked){if(j===q[2]&&D.pick[i]===j)c='right';else if(D.pick[i]===j)c='wrong'}
+ return '<label class="'+c+'"><input type="radio" name="q'+i+'" value="'+j+'"'+(D.pick[i]===j?' checked':'')+(D.checked?' disabled':'')+'>'+o+'</label>'}).join('')+'</div>').join('');
+ $('#check').hidden=D.checked;$('#retry').hidden=!D.checked;
+ if(D.checked){const s=Q.filter((q,i)=>D.pick[i]===q[2]).length;$('#qmsg').textContent='You scored '+s+'/10. '+(s>=7?'Passed!':'You need 7. Replay the audio and try again.')}else $('#qmsg').textContent=''}
+function tab(t){D.tab=t;$$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ $$('video,audio').forEach(m=>{if(m.closest('[data-p]').hidden)m.pause()});save()}
+function route(){const l=location.hash==='#day-1';$('#home').hidden=l;$('#lesson').hidden=!l;if(!l){$$('video,audio').forEach(m=>m.pause());home()}scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!==undefined){location.hash=b.dataset.go||'home'}
+ if(b.dataset.t)tab(b.dataset.t)});
+$('#qs').onchange=e=>{D.pick[e.target.name.slice(1)]=+e.target.value;save()};
+$('#check').onclick=()=>{if(Object.keys(D.pick).length<10){$('#qmsg').textContent='Please answer all 10 questions first.';return}
+ D.checked=true;D.best=Math.max(D.best||0,Q.filter((q,i)=>D.pick[i]===q[2]).length);save();quiz();status()};
+$('#retry').onclick=()=>{D.pick={};D.checked=false;save();quiz()};
+$('#ans').oninput=e=>{D.ans=e.target.value;save()};
+$('#submit').onclick=()=>{if(D.ans.trim().length<40){$('#amsg').textContent='Please write a little more before submitting.';return}
+ D.sub=true;save();$('#amsg').textContent='Submitted. Compare your work with the model answer below.';status()};
+addEventListener('hashchange',route);
+function start(h){load(h);$('#ans').value=D.ans;quiz();status();tab(D.tab);home();route()}
+window.claude?.hot?.snapshot(()=>D);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+<script>
+(()=>{
+const M={"en": [0, 7.833, 13.167, 18.667, 27.367, 34.967, 41.2, 48.667, 57.5, 63.167, 66.967, 71.0, 73.867, 79.533, 85.567, 88.567, 92.567, 96.767, 101.467, 105.967, 115.733, 122.833, 126.267, 131.533, 142.733], "hi": [0, 10.033, 16.067, 22.1, 32.0, 41.133, 48.767, 57.9, 68.9, 76.0, 80.9, 86.033, 89.933, 97.867, 105.4, 109.433, 113.333, 117.433, 121.667, 126.767, 137.833, 147.1, 152.1, 158.6, 171.0]},v=document.getElementById('v');let L='en',pending=null;
+function pos(){if(pending)return pending;const a=M[L],t=v.currentTime;let i=0;while(i<a.length-2&&t>=a[i+1])i++;
+ return {i,f:Math.min(1,(t-a[i])/(a[i+1]-a[i])),play:!v.paused&&!v.ended}}
+function set(l){if(l===L)return;const p=pos();pending=p;L=l;
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('lang',l)}catch(e){}
+ v.src='day1-'+l+'.mp4';
+ v.onloadedmetadata=()=>{const a=M[L];v.currentTime=a[p.i]+p.f*(a[p.i+1]-a[p.i]);pending=null;if(p.play)v.play().catch(()=>{})}}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>set(b.dataset.l));
+try{if(localStorage.getItem('lang')==='hi')set('hi')}catch(e){}
+const T={"en": [["Hello, and welcome to day one of the SAP Masterclass.", "This is Raju.", "He owns a small mobile phone shop."], ["A customer named Priya just bought a phone from him for twenty thousand rupees."], ["Ten seconds later, her bill is already printed.", "How did that happen?", "Let's find out."], ["Every computer system has three parts.", "The first is hardware.", "That's anything you can touch, like Raju's laptop or his printer."], ["The second is software.", "These are the instructions that tell the hardware what to do, like Raju's billing program."], ["And the third is data.", "That's the information the software works with, like the price of the phone."], ["Now, there are different kinds of software.", "Personal software, like WhatsApp with your friends, serves one person: you."], ["Business software serves a whole company.", "Many people work on the same information, with rules about who can see or change it."], ["Raju needs five kinds of business software.", "Billing, to charge his customers."], ["Inventory, to know how many phones are left in the shop."], ["Accounting, to track his money, his profit, and his tax."], ["Payroll, to pay his staff every month."], ["And CRM, or customer relationship management, to remember who bought what."], ["But watch what happens when these programs don't talk to each other.", "Raju sells one phone."], ["He types the sale into billing.", "Once."], ["Then into inventory, so the stock goes down.", "Twice."], ["Then into accounting, so the income goes up.", "Three times."], ["And then into his CRM.", "Four times, for one single phone."], ["Now imagine a festival day, with fifty customers in the shop."], ["Raju is in a hurry, and in inventory he types eleven instead of one.", "The system thinks he sold eleven phones.", "His stock is now wrong."], ["If that number flows into his accounts by hand, his profit is wrong too.", "And he may not notice for weeks."], ["So, what if Raju could type the sale just once?"], ["And billing, inventory, accounting and CRM all updated themselves?"], ["That idea is called ERP, and SAP is one of the biggest names in it.", "You'll learn all about it on day five.", "Thanks for watching, and see you on day two."]], "hi": [["नमस्ते, और SAP मास्टरक्लास के पहले दिन में आपका स्वागत है।", "ये हैं राजू।", "इनकी एक छोटी सी मोबाइल फ़ोन की दुकान है।"], ["प्रिया नाम की एक कस्टमर ने अभी उनसे बीस हज़ार रुपये का फ़ोन ख़रीदा।"], ["दस सेकंड बाद, उसका बिल छप भी गया।", "ये कैसे हुआ?", "चलिए समझते हैं।"], ["हर कंप्यूटर सिस्टम के तीन हिस्से होते हैं।", "पहला है हार्डवेयर।", "यानी जिसे आप छू सकते हैं, जैसे राजू का लैपटॉप या प्रिंटर।"], ["दूसरा है सॉफ़्टवेयर।", "ये वो निर्देश हैं जो हार्डवेयर को बताते हैं कि क्या करना है, जैसे राजू का बिलिंग प्रोग्राम।"], ["और तीसरा है डेटा।", "यानी वो जानकारी जिस पर सॉफ़्टवेयर काम करता है, जैसे फ़ोन की क़ीमत।"], ["अब, सॉफ़्टवेयर कई तरह के होते हैं।", "पर्सनल सॉफ़्टवेयर, जैसे दोस्तों के साथ व्हाट्सऐप, एक इंसान के लिए होता है।"], ["बिज़नेस सॉफ़्टवेयर पूरी कंपनी के लिए होता है।", "कई लोग एक ही जानकारी पर काम करते हैं, और नियम होते हैं कि कौन क्या देख या बदल सकता है।"], ["राजू को पाँच तरह के बिज़नेस सॉफ़्टवेयर चाहिए।", "बिलिंग, कस्टमर का बिल बनाने के लिए।"], ["इन्वेंटरी, ये जानने के लिए कि दुकान में कितने फ़ोन बचे हैं।"], ["अकाउंटिंग, पैसों, मुनाफ़े और टैक्स का हिसाब रखने के लिए।"], ["पेरोल, हर महीने स्टाफ़ को सैलरी देने के लिए।"], ["और CRM, यानी कस्टमर रिलेशनशिप मैनेजमेंट, ये याद रखने के लिए कि किसने क्या ख़रीदा।"], ["लेकिन देखिए क्या होता है जब ये प्रोग्राम आपस में बात नहीं करते।", "राजू एक फ़ोन बेचते हैं।"], ["वो सेल को बिलिंग में टाइप करते हैं।", "एक बार।"], ["फिर इन्वेंटरी में, ताकि स्टॉक कम हो।", "दो बार।"], ["फिर अकाउंटिंग में, ताकि इनकम बढ़े।", "तीन बार।"], ["और फिर CRM में।", "एक ही फ़ोन के लिए, चार बार।"], ["अब सोचिए, त्योहार का दिन है और दुकान में पचास कस्टमर हैं।"], ["राजू जल्दी में हैं, और इन्वेंटरी में एक की जगह ग्यारह टाइप कर देते हैं।", "सिस्टम समझता है कि ग्यारह फ़ोन बिक गए।", "अब उनका स्टॉक ग़लत है।"], ["अगर यही नंबर हाथ से अकाउंट्स में चला जाए, तो मुनाफ़ा भी ग़लत।", "और हो सकता है उन्हें हफ़्तों तक पता ही न चले।"], ["तो, क्या हो अगर राजू को सेल बस एक बार टाइप करनी पड़े?"], ["और बिलिंग, इन्वेंटरी, अकाउंटिंग और CRM, सब अपने आप अपडेट हो जाएँ?"], ["इसी आइडिया को ERP कहते हैं, और SAP इसके सबसे बड़े नामों में से एक है।", "इसके बारे में आप पाँचवें दिन सीखेंगे।", "देखने के लिए धन्यवाद, मिलते हैं दूसरे दिन।"]]};let S='off';const tr=v.addTextTrack('subtitles','Subtitles');
+function cues(){tr.mode='hidden';while(tr.cues&&tr.cues.length)tr.removeCue(tr.cues[0]);
+ if(S==='off'){tr.mode='disabled';return}
+ const a=M[L];T[S].forEach((ss,i)=>{const n=ss.join('').length;let t=a[i],d=a[i+1]-a[i];
+  ss.forEach(s=>{const e=t+d*s.length/n;tr.addCue(new VTTCue(t,e,s));t=e})});
+ tr.mode='showing'}
+function sub(s){S=s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+ try{localStorage.setItem('subs',s)}catch(e){}cues()}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sub(b.dataset.s));
+v.addEventListener('loadeddata',cues);
+try{const s=localStorage.getItem('subs');if(s==='en'||s==='hi')sub(s)}catch(e){}
+})();
+</script></body></html>
